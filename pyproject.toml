@@ -38,7 +38,7 @@ Homepage = "https://github.com/szl-holdings/szl-evidence-mandate"
 Source = "https://github.com/szl-holdings/szl-evidence-mandate"
 Issues = "https://github.com/szl-holdings/szl-evidence-mandate/issues"
 Changelog = "https://github.com/szl-holdings/szl-evidence-mandate/releases"
-Hugging Face = "https://huggingface.co/SZLHOLDINGS"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS"
 
 
 [tool.setuptools.packages.find]
