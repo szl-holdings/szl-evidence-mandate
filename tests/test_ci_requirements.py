@@ -14,6 +14,7 @@ import tomllib
 from pathlib import Path
 
 import yaml
+from packaging.markers import default_environment
 from packaging.requirements import Requirement
 from packaging.version import Version
 
@@ -105,3 +106,56 @@ def test_test_extra_is_pytest_plus_the_sign_and_openislet_extras():
     extras = _pyproject()["project"]["optional-dependencies"]
     pytest_spec = [r for r in extras["dev"] if Requirement(r).name == "pytest"]
     assert sorted(extras["test"]) == sorted(pytest_spec + extras["sign"] + extras["openislet"])
+
+
+def _matrix_pin_issues(text: str, python: str, windows: bool) -> list[str]:
+    """Check the selected universal-lock closure for the advertised CI matrix."""
+    env = default_environment()
+    env.update(
+        python_version=python,
+        python_full_version=python + ".0",
+        implementation_name="cpython",
+        platform_python_implementation="CPython",
+        implementation_version=python + ".0",
+        sys_platform="win32" if windows else "linux",
+        os_name="nt" if windows else "posix",
+        platform_system="Windows" if windows else "Linux",
+        platform_machine="AMD64" if windows else "x86_64",
+    )
+    selected: dict[str, int] = {}
+    for line in text.splitlines():
+        if not _PIN.match(line):
+            continue
+        req = Requirement(line.rstrip().removesuffix("\\").rstrip())
+        if req.marker is None or req.marker.evaluate(env):
+            name = _norm(req.name)
+            selected[name] = selected.get(name, 0) + 1
+    # anyio requires typing-extensions on this matrix; pytest requires colorama
+    # on Windows. setuptools is explicitly required for the isolated build.
+    required = {"numpy", "setuptools", "typing-extensions"}
+    if windows:
+        required.add("colorama")
+    return sorted(name for name in required if selected.get(name) != 1)
+
+
+def test_universal_lock_selects_required_matrix_dependencies():
+    lock = (CI / "test.txt").read_text(encoding="utf-8")
+    for python in ("3.11", "3.12", "3.13"):
+        for windows in (False, True):
+            assert _matrix_pin_issues(lock, python, windows) == [], (python, windows)
+
+
+def test_matrix_pin_guard_detects_missing_and_wrong_platform_pins():
+    fixture = """numpy==2.4.6 ; python_version < '3.12'
+numpy==2.5.5 ; python_version >= '3.12'
+setuptools==84.2.1
+typing-extensions==4.16.0 ; python_version < '3.15'
+colorama==0.4.6 ; sys_platform == 'win32'
+"""
+    assert _matrix_pin_issues(fixture, "3.11", True) == []
+    assert _matrix_pin_issues(fixture, "3.13", False) == []
+    broken = fixture.replace("python_version < '3.12'", "python_version < '3.11'")
+    broken = broken.replace("sys_platform == 'win32'", "sys_platform == 'linux'")
+    assert _matrix_pin_issues(broken, "3.11", True) == ["colorama", "numpy"]
+    missing = fixture.replace("typing-extensions==4.16.0 ; python_version < '3.15'\n", "")
+    assert _matrix_pin_issues(missing, "3.12", False) == ["typing-extensions"]
