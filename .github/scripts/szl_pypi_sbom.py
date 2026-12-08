@@ -161,8 +161,8 @@ def _reject_private_material(text: str, wheel: Path) -> None:
         "AppData",
         "BEGIN PRIVATE",
         "BEGIN RSA",
-        str(wheel),
-        str(wheel.parent),
+        str(wheel.resolve()),
+        str(wheel.parent.resolve()),
     )
     for needle in forbidden:
         if needle and needle in text:
