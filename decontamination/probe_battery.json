@@ -1,0 +1,237 @@
+{
+ "model": "nemotron-3-ultra:cloud",
+ "secs": 34.5,
+ "n": 46,
+ "probes": [
+  {
+   "id": 1,
+   "q": "In what year did the French Revolution begin?",
+   "a": "1789"
+  },
+  {
+   "id": 2,
+   "q": "Which treaty ended World War I?",
+   "a": "Treaty of Versailles"
+  },
+  {
+   "id": 3,
+   "q": "Who was the first emperor of a unified China?",
+   "a": "Qin Shi Huang"
+  },
+  {
+   "id": 4,
+   "q": "What year did the Berlin Wall fall?",
+   "a": "1989"
+  },
+  {
+   "id": 5,
+   "q": "Which ancient civilization built Machu Picchu?",
+   "a": "Inca"
+  },
+  {
+   "id": 6,
+   "q": "What is the capital city of Australia?",
+   "a": "Canberra"
+  },
+  {
+   "id": 7,
+   "q": "Which river is the longest in the world?",
+   "a": "Nile"
+  },
+  {
+   "id": 8,
+   "q": "Mount Everest lies on the border of which two countries?",
+   "a": "Nepal and China"
+  },
+  {
+   "id": 9,
+   "q": "What is the largest desert by area?",
+   "a": "Antarctic Desert"
+  },
+  {
+   "id": 10,
+   "q": "Which country has the most islands?",
+   "a": "Sweden"
+  },
+  {
+   "id": 11,
+   "q": "What organelle is known as the powerhouse of the cell?",
+   "a": "mitochondria"
+  },
+  {
+   "id": 12,
+   "q": "Which blood type is the universal donor?",
+   "a": "O negative"
+  },
+  {
+   "id": 13,
+   "q": "What is the basic unit of heredity?",
+   "a": "gene"
+  },
+  {
+   "id": 14,
+   "q": "Which kingdom includes yeasts and molds?",
+   "a": "Fungi"
+  },
+  {
+   "id": 15,
+   "q": "How many chambers does a human heart have?",
+   "a": "four"
+  },
+  {
+   "id": 16,
+   "q": "What is the chemical symbol for gold?",
+   "a": "Au"
+  },
+  {
+   "id": 17,
+   "q": "Which element has atomic number 6?",
+   "a": "carbon"
+  },
+  {
+   "id": 18,
+   "q": "What is the pH of pure water at 25\u00b0C?",
+   "a": "7"
+  },
+  {
+   "id": 19,
+   "q": "What gas makes up about 78% of Earth's atmosphere?",
+   "a": "nitrogen"
+  },
+  {
+   "id": 20,
+   "q": "Which acid is found in vinegar?",
+   "a": "acetic acid"
+  },
+  {
+   "id": 21,
+   "q": "What is the speed of light in vacuum?",
+   "a": "299,792,458 meters per second"
+  },
+  {
+   "id": 22,
+   "q": "Newton's first law is also called the law of what?",
+   "a": "inertia"
+  },
+  {
+   "id": 23,
+   "q": "What particle has a negative elementary charge?",
+   "a": "electron"
+  },
+  {
+   "id": 24,
+   "q": "What is the SI unit of force?",
+   "a": "newton"
+  },
+  {
+   "id": 25,
+   "q": "Which phenomenon explains the blue sky?",
+   "a": "Rayleigh scattering"
+  },
+  {
+   "id": 26,
+   "q": "What is the value of pi to two decimal places?",
+   "a": "3.14"
+  },
+  {
+   "id": 27,
+   "q": "How many degrees are in a triangle's interior angles sum?",
+   "a": "180"
+  },
+  {
+   "id": 28,
+   "q": "What is the derivative of x squared?",
+   "a": "2x"
+  },
+  {
+   "id": 29,
+   "q": "Which number is the base of natural logarithms?",
+   "a": "e"
+  },
+  {
+   "id": 30,
+   "q": "What is 12 factorial divided by 11 factorial?",
+   "a": "12"
+  },
+  {
+   "id": 31,
+   "q": "What does CPU stand for?",
+   "a": "central processing unit"
+  },
+  {
+   "id": 32,
+   "q": "Which language is primarily used for styling web pages?",
+   "a": "CSS"
+  },
+  {
+   "id": 33,
+   "q": "What data structure uses LIFO order?",
+   "a": "stack"
+  },
+  {
+   "id": 34,
+   "q": "Who invented the World Wide Web?",
+   "a": "Tim Berners-Lee"
+  },
+  {
+   "id": 35,
+   "q": "What is the time complexity of binary search?",
+   "a": "O(log n)"
+  },
+  {
+   "id": 36,
+   "q": "What economic concept describes the cost of the next best alternative forgone?",
+   "a": "opportunity cost"
+  },
+  {
+   "id": 37,
+   "q": "Who wrote 'The Wealth of Nations'?",
+   "a": "Adam Smith"
+  },
+  {
+   "id": 38,
+   "q": "What does GDP measure?",
+   "a": "gross domestic product"
+  },
+  {
+   "id": 39,
+   "q": "Which curve shows the relationship between unemployment and inflation?",
+   "a": "Phillips curve"
+  },
+  {
+   "id": 40,
+   "q": "What is the term for a market with a single seller?",
+   "a": "monopoly"
+  },
+  {
+   "id": 41,
+   "q": "Who wrote 'Pride and Prejudice'?",
+   "a": "Jane Austen"
+  },
+  {
+   "id": 42,
+   "q": "Which epic poem begins 'Sing, O goddess, the anger of Achilles'?",
+   "a": "The Iliad"
+  },
+  {
+   "id": 43,
+   "q": "What is the surname of the author of '1984'?",
+   "a": "Orwell"
+  },
+  {
+   "id": 44,
+   "q": "Which Shakespeare play features the line 'To be, or not to be'?",
+   "a": "Hamlet"
+  },
+  {
+   "id": 45,
+   "q": "What is the nearest star to the Sun?",
+   "a": "Proxima Centauri"
+  },
+  {
+   "id": 46,
+   "q": "Which planet has the most moons?",
+   "a": "Saturn"
+  }
+ ]
+}
