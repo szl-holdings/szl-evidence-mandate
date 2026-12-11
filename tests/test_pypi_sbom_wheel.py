@@ -93,7 +93,7 @@ class PublishWorkflowGuardTests(TestCase):
         with PYPROJECT.open("rb") as handle:
             project = tomllib.load(handle)["project"]
         self.assertEqual(project["name"], "szl-evidence-mandate")
-        self.assertEqual(project["version"], "0.1.2")
+        self.assertEqual(project["version"], "0.1.3")
         publish = self.workflow["jobs"]["publish"]
         self.assertEqual(publish["if"], "github.event_name == 'release'")
         self.assertEqual(publish["permissions"]["id-token"], "write")
@@ -103,6 +103,15 @@ class PublishWorkflowGuardTests(TestCase):
         self.assertIs(action["with"]["verify-metadata"], True)
         self.assertEqual(action["with"]["packages-dir"], "dist/")
         self.assertEqual(action["uses"], "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086")
+
+    def test_runtime_version_matches_project_metadata(self):
+        import tomllib
+
+        from szl_evidence import __version__
+
+        with PYPROJECT.open("rb") as handle:
+            project = tomllib.load(handle)["project"]
+        self.assertEqual(__version__, project["version"])
 
     def test_sbom_artifact_is_separate_and_fails_closed(self):
         build = self.workflow["jobs"]["build"]["steps"]
