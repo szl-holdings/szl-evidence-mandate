@@ -93,7 +93,7 @@ class PublishWorkflowGuardTests(TestCase):
         with PYPROJECT.open("rb") as handle:
             project = tomllib.load(handle)["project"]
         self.assertEqual(project["name"], "szl-evidence-mandate")
-        self.assertEqual(project["version"], "0.1.2")
+        self.assertEqual(project["version"], "0.1.3")
         publish = self.workflow["jobs"]["publish"]
         self.assertEqual(publish["if"], "github.event_name == 'release'")
         self.assertEqual(publish["permissions"]["id-token"], "write")
