@@ -1,0 +1,8 @@
+# LAP184 (CTO seat): gitleaks false-positive allowlist - synthetic redaction-test fixtures ONLY.
+# All 5 findings are the same synthetic private-key fixture family in tests/test_security.py
+# (explicit synthetic key bodies used to exercise the redactor). No real secrets; no other rules weakened.
+f014bf0399e362ac94c6d3f9a05f7f2b54ea85d9:tests/test_security.py:private-key:166
+f014bf0399e362ac94c6d3f9a05f7f2b54ea85d9:tests/test_security.py:private-key:304
+f014bf0399e362ac94c6d3f9a05f7f2b54ea85d9:tests/test_security.py:private-key:318
+f014bf0399e362ac94c6d3f9a05f7f2b54ea85d9:tests/test_security.py:private-key:352
+f014bf0399e362ac94c6d3f9a05f7f2b54ea85d9:tests/test_security.py:private-key:357
