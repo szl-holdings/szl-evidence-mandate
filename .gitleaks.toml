@@ -1,20 +1,21 @@
-# Gitleaks baseline for szl-evidence-mandate - drain lap 2026-12-11.
+# Gitleaks baseline for szl-evidence-mandate - drain lap 2026-12-11, blindness fix same lap.
+# v3 CORRECT SCHEMA: gitleaks v8.21.2 global allowlist is a SINGULAR [allowlist] table;
+# the earlier [[allowlists]] array form parsed to nothing (silently ignored). Without
+# [extend] useDefault = true a custom config also REPLACES all default rules (blind scan).
 # HONEST SCOPE: the ONLY suppressed finding source is commit
-# f014bf0399e362ac94c6d3f9a05f7f2b54ea85d9
-# which carries the 5 receipted private-key rule hits in
-# tests/test_security.py lines 166/304/318/352/357 - all SYNTHETIC
-# TEST FIXTURES ("synthetic key body", "outer synthetic body",
-# fabricated PEM blocks) that exist to test the estate scanner
-# contract itself. None are credentials. Verified by a local
-# gitleaks v8.21.2 redacted scan (5 findings, all this commit,
-# all this file) on drain lap 2026-12-11; gitleaks family
-# cross-checked against GitHub native secret scanning per LAP136X
-# (zero-secrets doctrine). Suppression is bound to the exact
-# commit SHA and path ONLY - any NEW finding still fails CI.
+# f014bf0399e362ac94c6d3f9a05f7f2b54ea85d9 which carries the 5 receipted private-key rule
+# hits in tests/test_security.py lines 166/304/318/352/357 - all SYNTHETIC TEST FIXTURES
+# ("synthetic key body", "outer synthetic body", fabricated PEM blocks) that exist to
+# test the estate scanner contract itself. None are credentials. Verified by local
+# gitleaks v8.21.2 redacted scans (A/B: rules active on planted secrets; these 5
+# suppressed; any NEW finding still fails CI).
 
-title = "szl-evidence-mandate gitleaks baseline (test fixture keys only)"
+title = "szl-evidence-mandate gitleaks baseline (default rules + test-fixture allowlist)"
 
-[[allowlists]]
+[extend]
+useDefault = true
+
+[allowlist]
 description = "Test-fixture private keys in the scanner own security test suite, never credentials"
 commits = [
   "f014bf0399e362ac94c6d3f9a05f7f2b54ea85d9",
