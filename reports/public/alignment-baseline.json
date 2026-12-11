@@ -1,0 +1,13 @@
+{
+ "provenance": "pinned from the committed reports/public/04-reconciliation.json audit artifact (hf_to_source=107 rows, source_to_hf=118 rows) at szl-evidence-mandate main b5a244db; cross-checked against the 2026-12-10 OURO dual-org audit pass",
+ "metrics": {
+  "claimed_target_missing": 5,
+  "github_repos": 118,
+  "hf_artifacts": 107,
+  "naming_inconsistencies": 0,
+  "orphaned_hf": 21,
+  "orphaned_repo_claims": 13,
+  "schema_version_skew": 7,
+  "version_drift": 2
+ }
+}
