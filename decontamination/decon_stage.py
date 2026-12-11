@@ -5,7 +5,7 @@ character n-gram shingle Jaccard overlap between an eval probe and the
 training-mix reference set. Runs as a pre-stage BEFORE scoring; flagged
 probes fail closed (removed and reported), never silently scored.
 """
-import json
+import math
 
 N = 4
 THRESHOLD = 0.35
@@ -30,8 +30,17 @@ def max_overlap(probe_text, training_mix):
 
 def decontaminate(probes, training_mix, threshold=THRESHOLD):
     """probes: list of {id, text}. Returns (kept, flagged, overlaps)."""
+    if type(threshold) not in (int, float) or not 0 <= threshold <= 1 or not math.isfinite(threshold):
+        raise ValueError("threshold must be a finite number in [0, 1]")
+    if isinstance(training_mix, (str, bytes)):
+        raise ValueError("training_mix must contain reference texts, not a single string")
+    training_mix = tuple(training_mix)
+    if not training_mix or any(not isinstance(t, str) or not t.strip() for t in training_mix):
+        raise ValueError("training_mix must contain nonempty reference texts")
     kept, flagged, overlaps = [], [], {}
     for p in probes:
+        if p["id"] in overlaps:
+            raise ValueError("duplicate probe id")
         o = max_overlap(p["text"], training_mix)
         overlaps[p["id"]] = round(o, 4)
         (flagged if o >= threshold else kept).append(p["id"])
