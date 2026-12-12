@@ -33,3 +33,10 @@ suspected credential exposure.
 - Partial clones skip blobs larger than 2 MB; those files are not scanned.
 - Receipts are `UNSIGNED` by default. An UNSIGNED receipt can be fully re-sealed by anyone
   who can edit it (published blind spot P03). Integrity hashes alone do not authenticate.
+
+## Reporting a Vulnerability
+
+Report suspected vulnerabilities privately to security@szlholdings.com,
+or via the GitHub private advisory form:
+
+https://github.com/szl-holdings/szl-evidence-mandate/security/advisories/new
