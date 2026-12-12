@@ -1,0 +1,23 @@
+{
+ "selftest": "OPS22-EXEC-U6-decon",
+ "ts": "2026-12-10T01:33:21Z",
+ "variants_flagged": 10,
+ "variants_total": 10,
+ "clean_false_positives": 0,
+ "clean_total": 36,
+ "variant_overlaps": {
+  "900": 0.6462,
+  "901": 0.5283,
+  "902": 0.8,
+  "903": 0.775,
+  "904": 0.8113,
+  "905": 0.6863,
+  "906": 0.7,
+  "907": 0.8387,
+  "908": 0.5625,
+  "909": 0.6957
+ },
+ "clean_overlap_max": 0.2979,
+ "threshold": 0.35,
+ "PASS": true
+}
