@@ -1,13 +1,13 @@
 {
- "provenance": "pinned from the committed reports/public/04-reconciliation.json audit artifact (hf_to_source=107 rows, source_to_hf=118 rows) at szl-evidence-mandate main b5a244db; cross-checked against the 2026-12-10 OURO dual-org audit pass",
+ "provenance": "re-pinned 2026-12-26 from a read-only alignment-check reproduction on main (szl-audit github/hf/reconcile, unauthenticated HF listing as in CI): github_repos=352, hf_artifacts=412, orphaned_hf=157, version_drift=6, naming_inconsistencies=3. Previous pin was the 2026-09-26 committed reports/public/04-reconciliation.json snapshot (hf_to_source=107, source_to_hf=118). Fail-closed comparison in tools/alignment_check.py is unchanged.",
  "metrics": {
-  "claimed_target_missing": 5,
-  "github_repos": 118,
-  "hf_artifacts": 107,
-  "naming_inconsistencies": 0,
-  "orphaned_hf": 21,
-  "orphaned_repo_claims": 13,
-  "schema_version_skew": 7,
-  "version_drift": 2
+  "claimed_target_missing": 0,
+  "github_repos": 352,
+  "hf_artifacts": 412,
+  "naming_inconsistencies": 3,
+  "orphaned_hf": 157,
+  "orphaned_repo_claims": 0,
+  "schema_version_skew": 0,
+  "version_drift": 6
  }
 }
