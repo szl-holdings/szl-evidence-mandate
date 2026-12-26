@@ -2,6 +2,9 @@
 
 ## Unreleased (on `main`, not in a PyPI release)
 
+- Re-pinned `reports/public/alignment-baseline.json` to the live dual-org reconcile
+  metrics. The previous pin was the 2026-09-26 snapshot and no longer described the
+  estate, so the scheduled fail-closed alignment check failed on every run.
 - Dependency publication checks include broken references and persisted invalidated,
   superseded, unresolved, or stale nodes and their descendants, even when recorded
   fingerprints match. Propagation preserves terminal validity findings; revalidation
